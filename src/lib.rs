@@ -7,6 +7,7 @@ pub mod terminal;
 pub mod wireless;
 
 use blocks::BlockId;
+use horizon_native_abi::{Host, NativeMod, State, export_mod};
 
 /// Entry point for the Tom's Simple Storage Horizon Native Mod.
 pub struct TomsStorageMod {
@@ -33,3 +34,18 @@ impl TomsStorageMod {
         BlockId::all().iter().map(|b| b.registry_name()).collect()
     }
 }
+
+impl NativeMod for TomsStorageMod {
+    fn new(host: &mut Host) -> Self {
+        let m = Self::new();
+        host.log(&format!(
+            "[toms_storage] Loaded Tom's Simple Storage ({} blocks)",
+            m.on_register_content().len()
+        ));
+        m
+    }
+
+    fn tick(&mut self, _host: &mut Host, _game: &State) {}
+}
+
+export_mod!(TomsStorageMod);
