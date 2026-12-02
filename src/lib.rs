@@ -1,0 +1,32 @@
+pub mod blocks;
+pub mod filter;
+pub mod network;
+pub mod terminal;
+
+use blocks::BlockId;
+
+/// Entry point for the Tom's Simple Storage Horizon Native Mod.
+pub struct TomsStorageMod {
+    pub mod_id: &'static str,
+}
+
+impl Default for TomsStorageMod {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+impl TomsStorageMod {
+    pub const MOD_ID: &'static str = "toms_storage";
+
+    pub fn new() -> Self {
+        Self {
+            mod_id: Self::MOD_ID,
+        }
+    }
+
+    /// Called by Horizon when registering blocks, items, and block entities.
+    pub fn on_register_content(&self) -> Vec<&'static str> {
+        BlockId::all().iter().map(|b| b.registry_name()).collect()
+    }
+}

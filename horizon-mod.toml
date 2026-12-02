@@ -1,0 +1,13 @@
+id = "toms_storage"
+name = "Tom's Simple Storage (Horizon)"
+version = "0.1.0"
+description = "Rust rewrite of Tom's Simple Storage Mod for Horizon (Minecraft Rust Edition)."
+authors = ["tom5454 (original)", "Horizon Port"]
+license = "MIT"
+api = "0.2"
+side = "both"
+capabilities = ["registries", "world", "inventory", "ui"]
+
+[native]
+crate_name = "toms_storage"
+entry = "toms_storage::TomsStorageMod"
