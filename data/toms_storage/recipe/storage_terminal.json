@@ -1,26 +1,16 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-  	"PCP",
+    "PCP",
     "cGg",
     "PCP"
   ],
   "key": {
-  	"P": {
-      "tag": "minecraft:planks"
-    },
-    "c": {
-      "tag": "c:chests"
-    },
-    "C": {
-      "item": "minecraft:comparator"
-    },
-    "G": {
-      "tag": "c:dusts/glowstone"
-    },
-    "g": {
-      "tag": "c:glass_blocks/colorless"
-    }
+    "P": "#minecraft:planks",
+    "c": "minecraft:chest",
+    "C": "minecraft:comparator",
+    "G": "minecraft:glowstone_dust",
+    "g": "minecraft:glass"
   },
   "result": {
     "id": "toms_storage:storage_terminal"

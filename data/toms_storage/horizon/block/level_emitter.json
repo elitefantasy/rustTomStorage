@@ -1,0 +1,11 @@
+{
+  "template": "minecraft:barrel",
+  "state_properties": {
+    "powered": {
+      "type": "boolean"
+    }
+  },
+  "default_state": {
+    "powered": "false"
+  }
+}

@@ -1,23 +1,15 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-  	"PtP",
+    "PtP",
     "tct",
     "PEP"
   ],
   "key": {
-  	"P": {
-      "tag": "minecraft:planks"
-    },
-    "c": {
-      "tag": "c:chests"
-    },
-    "t": {
-      "tag": "minecraft:trapdoors"
-    },
-    "E": {
-      "tag": "c:ender_pearls"
-    }
+    "P": "#minecraft:planks",
+    "c": "minecraft:chest",
+    "t": "#minecraft:trapdoors",
+    "E": "minecraft:ender_pearl"
   },
   "result": {
     "id": "toms_storage:inventory_interface"

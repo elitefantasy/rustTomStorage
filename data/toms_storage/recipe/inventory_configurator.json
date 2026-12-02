@@ -1,16 +1,12 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-  	" T",
+    " T",
     "S "
   ],
   "key": {
-  	"S": {
-      "tag": "c:rods/wooden"
-    },
-    "T": {
-      "tag": "toms_storage:trims"
-    }
+    "S": "minecraft:stick",
+    "T": "#toms_storage:trims"
   },
   "result": {
     "id": "toms_storage:inventory_configurator"

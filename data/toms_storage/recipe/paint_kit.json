@@ -1,35 +1,19 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-  	"RGB",
+    "RGB",
     "iaW",
     "bS "
   ],
   "key": {
-  	"b": {
-      "item": "minecraft:water_bucket"
-    },
-    "a": {
-      "item": "minecraft:bucket"
-    },
-    "R": {
-      "tag": "c:dyes/red"
-    },
-    "G": {
-      "tag": "c:dyes/green"
-    },
-    "B": {
-      "tag": "c:dyes/blue"
-    },
-    "W": {
-      "tag": "minecraft:wool"
-    },
-    "S": {
-      "tag": "c:rods/wooden"
-    },
-	"i": {
-      "tag": "c:dyes/black"
-    }
+    "b": "minecraft:water_bucket",
+    "a": "minecraft:bucket",
+    "R": "minecraft:red_dye",
+    "G": "minecraft:green_dye",
+    "B": "minecraft:blue_dye",
+    "W": "#minecraft:wool",
+    "S": "minecraft:stick",
+    "i": "minecraft:black_dye"
   },
   "result": {
     "id": "toms_storage:paint_kit"

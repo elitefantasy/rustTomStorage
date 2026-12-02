@@ -1,29 +1,17 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-  	"PCP",
+    "PCP",
     "aGg",
     "PEP"
   ],
   "key": {
-  	"P": {
-      "tag": "minecraft:planks"
-    },
-    "a": {
-      "item": "minecraft:spyglass"
-    },
-    "C": {
-      "item": "minecraft:comparator"
-    },
-    "E": {
-      "tag": "c:ender_pearls"
-    },
-    "G": {
-      "tag": "c:dusts/glowstone"
-    },
-    "g": {
-      "tag": "c:glass_blocks/colorless"
-    }
+    "P": "#minecraft:planks",
+    "a": "minecraft:spyglass",
+    "C": "minecraft:comparator",
+    "E": "minecraft:ender_pearl",
+    "G": "minecraft:glowstone_dust",
+    "g": "minecraft:glass"
   },
   "result": {
     "id": "toms_storage:wireless_terminal"

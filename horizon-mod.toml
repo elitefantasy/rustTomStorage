@@ -6,8 +6,4 @@ authors = ["tom5454 (original)", "Horizon Port"]
 license = "MIT"
 api = "0.2"
 side = "both"
-capabilities = ["registries", "world", "inventory", "ui"]
-
-[native]
-crate_name = "toms_storage"
-entry = "toms_storage::TomsStorageMod"
+capabilities = ["registries"]

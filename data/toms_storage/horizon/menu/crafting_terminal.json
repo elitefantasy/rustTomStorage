@@ -1,0 +1,12 @@
+{
+  "slots": 64,
+  "links": {
+    "from": 0,
+    "count": 54
+  },
+  "crafting": {
+    "grid": 54,
+    "size": 3,
+    "result": 63
+  }
+}

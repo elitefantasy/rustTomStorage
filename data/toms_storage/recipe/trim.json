@@ -1,20 +1,14 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-  	"PSP",
+    "PSP",
     "SCS",
     "PSP"
   ],
   "key": {
-  	"P": {
-      "tag": "minecraft:planks"
-    },
-    "C": {
-      "tag": "c:chests"
-    },
-    "S": {
-      "tag": "c:rods/wooden"
-    }
+    "P": "#minecraft:planks",
+    "C": "minecraft:chest",
+    "S": "minecraft:stick"
   },
   "result": {
     "id": "toms_storage:trim",

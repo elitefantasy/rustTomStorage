@@ -1,20 +1,14 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-  	"PPP",
+    "PPP",
     "TCT",
     "PTP"
   ],
   "key": {
-  	"P": {
-      "tag": "minecraft:planks"
-    },
-    "C": {
-      "tag": "c:chests"
-    },
-    "T": {
-      "tag": "minecraft:trapdoors"
-    }
+    "P": "#minecraft:planks",
+    "C": "minecraft:chest",
+    "T": "#minecraft:trapdoors"
   },
   "result": {
     "id": "toms_storage:inventory_proxy"

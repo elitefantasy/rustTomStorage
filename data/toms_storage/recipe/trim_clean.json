@@ -1,12 +1,8 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-  	{
-  		"item": "toms_storage:painted_trim"
-  	},
-  	{
-  		"item": "minecraft:water_bucket"
-  	}
+    "toms_storage:painted_trim",
+    "minecraft:water_bucket"
   ],
   "result": {
     "id": "toms_storage:trim"

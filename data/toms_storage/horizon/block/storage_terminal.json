@@ -1,0 +1,16 @@
+{
+  "template": "minecraft:furnace",
+  "state_properties": {
+    "pos": {
+      "type": "enum",
+      "values": [
+        "center",
+        "up",
+        "down"
+      ]
+    }
+  },
+  "default_state": {
+    "pos": "center"
+  }
+}
