@@ -45,3 +45,29 @@ impl StorageTerminalState {
         stacks
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn search_and_sort_by_amount() {
+        let state = StorageTerminalState {
+            search_query: "iron".to_string(),
+            sorting: SortingType::Amount,
+            reverse_sort: false,
+            crafting_grid: Default::default(),
+        };
+
+        let stacks = vec![
+            StoredItemStack::new("minecraft:iron_nugget", 10),
+            StoredItemStack::new("minecraft:diamond", 64),
+            StoredItemStack::new("minecraft:iron_ingot", 32),
+        ];
+
+        let result = state.filter_and_sort(stacks);
+        assert_eq!(result.len(), 2);
+        assert_eq!(result[0].item_id, "minecraft:iron_ingot");
+        assert_eq!(result[1].item_id, "minecraft:iron_nugget");
+    }
+}

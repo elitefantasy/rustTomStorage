@@ -59,3 +59,16 @@ impl BlockId {
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn all_blocks_have_toms_storage_namespace() {
+        assert_eq!(BlockId::all().len(), 15);
+        for block in BlockId::all() {
+            assert!(block.registry_name().starts_with("toms_storage:"));
+        }
+    }
+}

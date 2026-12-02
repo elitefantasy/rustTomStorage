@@ -132,3 +132,92 @@ impl StorageNetwork {
         remaining
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    struct MockInventory {
+        pos: BlockPos,
+        priority: Priority,
+        stacks: Vec<StoredItemStack>,
+        capacity: u64,
+    }
+
+    impl InventoryNode for MockInventory {
+        fn pos(&self) -> BlockPos {
+            self.pos
+        }
+
+        fn priority(&self) -> Priority {
+            self.priority
+        }
+
+        fn list_stacks(&self) -> Vec<StoredItemStack> {
+            self.stacks.clone()
+        }
+
+        fn insert(&mut self, stack: StoredItemStack) -> u64 {
+            let current: u64 = self.stacks.iter().map(|s| s.count).sum();
+            let space = self.capacity.saturating_sub(current);
+            let to_insert = stack.count.min(space);
+            if to_insert > 0 {
+                if let Some(existing) = self.stacks.iter_mut().find(|s| s.item_id == stack.item_id) {
+                    existing.count += to_insert;
+                } else {
+                    self.stacks.push(StoredItemStack::new(stack.item_id, to_insert));
+                }
+            }
+            stack.count - to_insert
+        }
+
+        fn extract(&mut self, item_id: &str, max_amount: u64) -> u64 {
+            if let Some(existing) = self.stacks.iter_mut().find(|s| s.item_id == item_id) {
+                let taken = existing.count.min(max_amount);
+                existing.count -= taken;
+                taken
+            } else {
+                0
+            }
+        }
+    }
+
+    #[test]
+    fn bfs_discovers_connected_cables_and_inventories() {
+        let origin = BlockPos::new(0, 0, 0);
+        let cable1 = BlockPos::new(1, 0, 0);
+        let chest1 = BlockPos::new(2, 0, 0);
+
+        let net = StorageNetwork::discover(
+            origin,
+            |p| p == cable1,
+            |p| p == chest1,
+        );
+
+        assert!(net.cables.contains(&cable1));
+        assert_eq!(net.inventories, vec![chest1]);
+    }
+
+    #[test]
+    fn priority_insertion_fills_highest_priority_first() {
+        let mut nodes = vec![
+            MockInventory {
+                pos: BlockPos::new(0, 0, 0),
+                priority: Priority::Low,
+                stacks: vec![],
+                capacity: 64,
+            },
+            MockInventory {
+                pos: BlockPos::new(1, 0, 0),
+                priority: Priority::High,
+                stacks: vec![],
+                capacity: 32,
+            },
+        ];
+
+        let leftover = StorageNetwork::insert_into(&mut nodes, StoredItemStack::new("minecraft:iron_ingot", 40));
+        assert_eq!(leftover, 0);
+        assert_eq!(nodes[1].stacks[0].count, 32); // High priority filled first
+        assert_eq!(nodes[0].stacks[0].count, 8);  // Remainder went to Low priority
+    }
+}

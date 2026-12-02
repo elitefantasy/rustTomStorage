@@ -1,7 +1,10 @@
+pub mod automation;
 pub mod blocks;
 pub mod filter;
 pub mod network;
+pub mod proxy;
 pub mod terminal;
+pub mod wireless;
 
 use blocks::BlockId;
 

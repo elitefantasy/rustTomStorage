@@ -35,3 +35,32 @@ impl ItemFilter {
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn simple_allow_and_block_lists() {
+        let mut items = HashSet::new();
+        items.insert("minecraft:diamond".to_string());
+
+        let allow = ItemFilter::Simple { items: items.clone(), allow_list: true };
+        assert!(allow.matches("minecraft:diamond", &[]));
+        assert!(!allow.matches("minecraft:dirt", &[]));
+
+        let block = ItemFilter::Simple { items, allow_list: false };
+        assert!(!block.matches("minecraft:diamond", &[]));
+        assert!(block.matches("minecraft:dirt", &[]));
+    }
+
+    #[test]
+    fn tag_filter_matches_tags() {
+        let mut tags = HashSet::new();
+        tags.insert("minecraft:logs".to_string());
+
+        let filter = ItemFilter::Tag { tags, allow_list: true };
+        assert!(filter.matches("minecraft:oak_log", &["minecraft:logs"]));
+        assert!(!filter.matches("minecraft:stone", &["minecraft:stone_bricks"]));
+    }
+}
